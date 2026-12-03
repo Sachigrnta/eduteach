@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTeach - Sistem Tutor Pintar AI</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-outer: #e8f1fd;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #f0f6ff;
+            --primary-glow: rgba(59, 130, 246, 0.25);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border-color: #e2e8f0;
+            --badge-level-1: #dbeafe;
+            --badge-level-1-text: #1e40af;
+            --badge-level-2: #fef3c7;
+            --badge-level-2-text: #92400e;
+            --badge-level-3: #ffedd5;
+            --badge-level-3-text: #9a3412;
+            --badge-level-4: #dcfce7;
+            --badge-level-4-text: #166534;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #ebf3fe 0%, #e1edfc 100%);
+        }
+
+        /* Container Melayang (Compact & Pas Sesuai Desain Acuan) */
+        .container {
+            width: 100%;
+            max-width: 820px;
+            height: auto;
+            background: var(--card-bg);
+            border-radius: 28px;
+            box-shadow: 0 16px 48px rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: max-width 0.3s ease, height 0.3s ease;
+        }
+
+        /* Mode Chat: Mengambil tinggi 88vh dan lebar 1100px untuk ruang obrolan lega */
+        .container.chat-mode {
+            max-width: 1400px;
+            height: 94vh;
+            min-height: 580px;
+        }
+
+        /* ---------------- VIEW 1: LANDING PAGE (PRESISI SERUPA DESIGN KANAN) ---------------- */
+        #landing-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 56px 44px;
+            width: 100%;
+        }
+
+        /* Top Badge Pill: "Sistem Tutor Pintar" */
+        .hero-badge {
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 6px 18px;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Title: "Belajar Lebih Mudah Bersama EduTeach" */
+        .hero-title {
+            font-size: 2.35rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 16px;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title span {
+            color: #3b82f6;
+        }
+
+        /* Deskripsi */
+        .hero-desc {
+            color: #64748b;
+            font-size: 0.94rem;
+            max-width: 540px;
+            line-height: 1.55;
+            margin-bottom: 32px;
+        }
+
+        /* Kotak Fitur Horizontal (Tanpa Materi Lengkap) */
+        .feature-pills {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+
+        .feature-pill {
+            background: #f0f6ff;
+            color: #475569;
+            padding: 10px 24px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .feature-pill i {
+            font-size: 0.95rem;
+            color: #3b82f6;
+        }
+
+        .feature-pill:hover {
+            transform: translateY(-2px);
+            background: #e2edfd;
+        }
+
+        /* Tombol "Mulai Bimbingan ->" */
+        .btn-start {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-start:hover {
+            background: #2563eb;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-start:active {
+            transform: translateY(0);
+        }
+
+        /* Subject Cards (IPA, PJOK, MTK) */
+        .subject-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            max-width: 640px;
+            width: 100%;
+            margin-bottom: 28px;
+        }
+
+        .subject-card {
+            background: #f8fbff;
+            border: 1.5px solid #dbeafe;
+            border-radius: 16px;
+            padding: 16px 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 16px 16px 0 0;
+            background: var(--subject-color, #3b82f6);
+        }
+
+        .subject-card:hover {
+            border-color: var(--subject-color, #3b82f6);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.12);
+            transform: translateY(-3px);
+            background: #fff;
+        }
+
+        .subject-card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            background: var(--subject-bg, #dbeafe);
+            color: var(--subject-color, #3b82f6);
+        }
+
+        .subject-card-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .subject-card-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--subject-color, #3b82f6);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .subject-card-desc {
+            font-size: 0.78rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .subject-cards-heading {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+        }
+
+        /* ---------------- VIEW 2: ROOM CHAT ---------------- */
+        #chat-page {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+        }
+
+        .chat-header {
+            padding: 18px 28px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            z-index: 10;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar-box {
+            width: 46px;
+            height: 46px;
+            background: #f0f6ff;
+            color: #3b82f6;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            position: relative;
+            border: 1px solid #dbeafe;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #f59e0b;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            border: 2px solid white;
+            transition: background-color 0.3s ease;
+        }
+
+        .status-dot.online {
+            background: #10b981;
+        }
+
+        .status-dot.offline {
+            background: #ef4444;
+        }
+
+        .status-dot.checking {
+            background: #f59e0b;
+        }
+
+        .header-text h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .header-text p {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-header {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            padding: 9px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-header:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+            border-color: #cbd5e1;
+        }
+
+        .btn-reset-topic {
+            background: #eff6ff;
+            color: #2563eb;
+            border-color: #bfdbfe;
+        }
+
+        .btn-reset-topic:hover {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+
+        /* Area Messages */
+        .chat-messages {
+            flex: 1;
+            padding: 28px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            background: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .message-row {
+            display: flex;
+            gap: 14px;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-row.bot {
+            align-self: flex-start;
+        }
+
+        .message-row.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .msg-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .message-row.bot .msg-avatar {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .message-row.user .msg-avatar {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .msg-content {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .scaffolding-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 6px;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-lvl-1 {
+            background: var(--badge-level-1);
+            color: var(--badge-level-1-text);
+            border: 1px solid #bfdbfe;
+        }
+
+        .badge-lvl-2 {
+            background: var(--badge-level-2);
+            color: var(--badge-level-2-text);
+            border: 1px solid #fef08a;
+        }
+
+        .badge-lvl-3 {
+            background: var(--badge-level-3);
+            color: var(--badge-level-3-text);
+            border: 1px solid #fed7aa;
+        }
+
+        .badge-lvl-4 {
+            background: var(--badge-level-4);
+            color: var(--badge-level-4-text);
+            border: 1px solid #bbf7d0;
+        }
+
+        .bubble {
+            padding: 16px 20px;
+            border-radius: 20px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .bot .bubble {
+            background: white;
+            color: var(--text-main);
+            border-top-left-radius: 4px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .user .bubble {
+            background: #3b82f6;
+            color: white;
+            border-top-right-radius: 4px;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        /* Loading Spinner */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 20px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            border-top-left-radius: 4px;
+            width: fit-content;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1.0);
+            }
+        }
+
+        /* Input Form */
+        .chat-input-area {
+            padding: 18px 28px;
+            background: white;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .input-form {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 6px 8px 6px 18px;
+            transition: all 0.2s ease;
+        }
+
+        .input-form:focus-within {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .input-form input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            padding: 10px 0;
+        }
+
+        .btn-send {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px var(--primary-glow);
+            flex-shrink: 0;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.05);
+            background: var(--primary-dark);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ---------------- RESPONSIVE LAYOUT (Mobile / HP <= 768px) ---------------- */
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+                height: 100dvh;
+                width: 100vw;
+            }
+
+            .container,
+            .container.chat-mode {
+                max-width: 120vw;
+                width: 120vw;
+                height: 95dvh;
+                border-radius: 0;
+                border: none;
+                box-shadow: none;
+            }
+
+            #landing-page {
+                padding: 36px 20px;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 6px 16px;
+                margin-bottom: 20px;
+            }
+
+            .hero-title {
+                font-size: 1.85rem;
+                margin-bottom: 14px;
+            }
+
+            .hero-desc {
+                font-size: 0.9rem;
+                margin-bottom: 28px;
+            }
+
+            .feature-pills {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+                max-width: 280px;
+                margin-bottom: 32px;
+            }
+
+            .feature-pill {
+                width: 100%;
+                justify-content: center;
+                padding: 12px;
+                font-size: 0.88rem;
+            }
+
+            .btn-start {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+                padding: 14px;
+            }
+
+            .chat-header {
+                padding: 14px 16px;
+            }
+
+            .avatar-box {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+
+            .header-text h3 {
+                font-size: 1rem;
+            }
+
+            .header-text p {
+                font-size: 0.75rem;
+            }
+
+            .btn-header {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .chat-messages {
+                padding: 16px;
+                gap: 16px;
+            }
+
+            .message-row {
+                max-width: 92%;
+            }
+
+            .bubble {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+
+            .chat-input-area {
+                padding: 12px 16px;
+            }
+
+            .input-form {
+                padding: 4px 6px 4px 14px;
+            }
+
+            .btn-send {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LANDING PAGE VIEW (100% EXPLICIT MATCH TO RIGHT REFERENCE DESIGN) -->
+        <section id="landing-page">
+            <div class="hero-badge">
+                <i class="fa-solid fa-graduation-cap"></i> Sistem Tutor Pintar • Khusus Siswa SD Kelas 1–6
+            </div>
+
+            <h1 class="hero-title">Belajar Lebih Mudah Bersama <span>EduTeach</span></h1>
+
+            <p class="hero-desc">
+                Asisten cerdas berbasis AI yang dirancang khusus untuk <strong>siswa SD kelas 1–6</strong> dalam
+                membimbing berbagai mata pelajaran seperti IPA, PJOK, hingga Matematika secara bertahap, interaktif, &amp;
+                real-time. </p>
+
+            <div class="feature-pills">
+                <div class="feature-pill">
+                    <i class="fa-solid fa-bolt"></i> Respon Kilat
+                </div>
+                <div class="feature-pill">
+                    <i class="fa-solid fa-clock"></i> Tersedia 24/7
+                </div>
+            </div>
+
+            <p class="subject-cards-heading">Pilih Mata Pelajaran</p>
+
+            <div class="subject-cards">
+                <!-- IPA -->
+                <div class="subject-card" style="--subject-color: #0ea5e9; --subject-bg: #e0f2fe;"
+                    onclick="navigateToChatWithTopic('IPA')" title="Mulai belajar IPA">
+                    <div class="subject-card-icon">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <div class="subject-card-label">Sains</div>
+                    <div class="subject-card-title">Bantuan IPA</div>
+                    <div class="subject-card-desc">Makhluk hidup, ekosistem, tata surya, gaya &amp; energi, serta
+                        percobaan sains sederhana.</div>
+                </div>
+
+                <!-- PJOK -->
+                <div class="subject-card" style="--subject-color: #22c55e; --subject-bg: #dcfce7;"
+                    onclick="navigateToChatWithTopic('PJOK')" title="Mulai belajar PJOK">
+                    <div class="subject-card-icon">
+                        <i class="fa-solid fa-person-running"></i>
+                    </div>
+                    <div class="subject-card-label">Olahraga &amp; Kesehatan</div>
+                    <div class="subject-card-title">Bantuan PJOK</div>
+                    <div class="subject-card-desc">Gerak tubuh, aturan olahraga, pola hidup sehat, pertolongan pertama
+                        &amp; kebugaran jasmani.</div>
+                </div>
+
+                <!-- MTK -->
+                <div class="subject-card" style="--subject-color: #f59e0b; --subject-bg: #fef3c7;"
+                    onclick="navigateToChatWithTopic('Matematika')" title="Mulai belajar Matematika">
+                    <div class="subject-card-icon">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div class="subject-card-label">Matematika</div>
+                    <div class="subject-card-title">Bantuan MTK</div>
+                    <div class="subject-card-desc">Operasi bilangan, pecahan, bangun ruang, pengukuran, serta soal
+                        cerita &amp; logika matematika.</div>
+                </div>
+            </div>
+
+            <button class="btn-start" onclick="navigateToChat()">
+                Mulai Bimbingan <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </section>
+
+        <!-- CHAT ROOM VIEW -->
+        <section id="chat-page">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="avatar-box">
+                        <i class="fa-solid fa-robot"></i>
+                        <div class="status-dot checking" id="avatar-status-dot"></div>
+                    </div>
+                    <div class="header-text">
+                        <h3>EduTeach Assistant</h3>
+                        <p id="ai-status-text">
+                            <i class="fa-solid fa-circle" id="ai-status-icon" style="font-size: 0.5rem; color: #f59e0b;"></i>
+                            <span id="ai-status-label">Mengecek koneksi AI...</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-header btn-reset-topic" onclick="handleResetTopic()"
+                        title="Reset Obrolan & Ganti Topik">
+                        <i class="fa-solid fa-rotate-right"></i> Ganti Topik
+                    </button>
+                    <button class="btn-header" onclick="navigateToLanding()" title="Kembali ke Beranda">
+                        <i class="fa-solid fa-house"></i> Beranda
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-box">
+                <div class="message-row bot">
+                    <div class="msg-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="bubble">
+                            Halo! Saya <strong>EduTeach Assistant</strong> 🎓<br>
+                            Topik atau pertanyaan pelajaran apa yang ingin kita bahas bersama hari ini?
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form class="input-form" id="chat-form" onsubmit="handleSendMessage(event)">
+                    <input type="text" id="user-input"
+                        placeholder="Ketik pertanyaan atau topik pelajaran kamu di sini..." autocomplete="off" required>
+                    <button type="submit" class="btn-send" id="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Global Session Memory
+        let currentSessionId = null;
+        let healthCheckTimer = null;
+
+        const scaffoldingLabels = {
+            1: { text: "LEVEL 1: POINTING HINT", badgeClass: "badge-lvl-1", icon: "fa-compass" },
+            2: { text: "LEVEL 2: TEACHING HINT", badgeClass: "badge-lvl-2", icon: "fa-book-open" },
+            3: { text: "LEVEL 3: BOTTOM-OUT HINT", badgeClass: "badge-lvl-3", icon: "fa-list-check" },
+            4: { text: "FULL SOLUTION & EXPLANATION", badgeClass: "badge-lvl-4", icon: "fa-circle-check" }
+        };
+
+        // Update indikator status AI di header
+        function setAiStatus(state) {
+            const dot = document.getElementById('avatar-status-dot');
+            const icon = document.getElementById('ai-status-icon');
+            const label = document.getElementById('ai-status-label');
+            if (!dot || !icon || !label) return;
+
+            dot.classList.remove('online', 'offline', 'checking');
+            if (state === 'online') {
+                dot.classList.add('online');
+                icon.style.color = '#10b981';
+                label.textContent = 'Aktif | Ready';
+            } else if (state === 'offline') {
+                dot.classList.add('offline');
+                icon.style.color = '#ef4444';
+                label.textContent = 'Offline | AI Tidak Terhubung';
+            } else {
+                dot.classList.add('checking');
+                icon.style.color = '#f59e0b';
+                label.textContent = 'Mengecek koneksi AI...';
+            }
+        }
+
+        async function checkAiHealth() {
+            const sendBtn = document.getElementById('send-btn');
+            if (sendBtn && sendBtn.disabled) return;
+            try {
+                const res = await fetch('/health', { cache: 'no-store' });
+                if (!res.ok) {
+                    setAiStatus('offline');
+                    return;
+                }
+                const data = await res.json();
+                setAiStatus(data.ai_connected ? 'online' : 'offline');
+            } catch (err) {
+                setAiStatus('offline');
+            }
+        }
+
+        // Navigation logic
+        function navigateToChat() {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('chat-page').style.display = 'flex';
+            document.querySelector('.container').classList.add('chat-mode');
+            document.getElementById('user-input').focus();
+            checkAiHealth();
+            if (!healthCheckTimer) {
+                healthCheckTimer = setInterval(checkAiHealth, 15000);
+            }
+        }
+
+        function navigateToChatWithTopic(topic) {
+            navigateToChat();
+            const inputField = document.getElementById('user-input');
+            inputField.value = 'Aku mau belajar ' + topic;
+            inputField.focus();
+        }
+
+        function navigateToLanding() {
+            document.getElementById('chat-page').style.display = 'none';
+            document.getElementById('landing-page').style.display = 'flex';
+            document.querySelector('.container').classList.remove('chat-mode');
+            if (healthCheckTimer) {
+                clearInterval(healthCheckTimer);
+                healthCheckTimer = null;
+            }
+        }
+
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Format Markdown-like text (bold & line breaks)
+        function formatBotReply(text) {
+            if (!text) return '';
+            let escaped = escapeHtml(text);
+            // Replace **bold** with <strong>bold</strong>
+            escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Replace line breaks with <br>
+            escaped = escaped.replace(/\n/g, '<br>');
+            return escaped;
+        }
+
+        // Reset Topic Handler (Tombol Ganti Topik / Reset Obrolan)
+        async function handleResetTopic() {
+            if (currentSessionId) {
+                try {
+                    await fetch('/api/reset', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ session_id: currentSessionId })
+                    });
+                } catch (err) {
+                    console.error("Error resetting topic:", err);
+                }
+            }
+            resetChatBoxUI();
+        }
+
+        function resetChatBoxUI() {
+            const chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML = `
+            <div class="message-row bot">
+                <div class="msg-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="msg-content">
+                    <div class="bubble">
+                        Halo! Saya <strong>EduTeach Assistant</strong> 🎓<br>
+                        Topik atau pertanyaan pelajaran apa yang ingin kita bahas bersama hari ini?
+                    </div>
+                </div>
+            </div>
+        `;
+            chatBox.scrollTop = 0;
+            document.getElementById('user-input').value = '';
+            document.getElementById('user-input').focus();
+        }
+
+        // Send Message Handler
+        async function handleSendMessage(event) {
+            event.preventDefault();
+            const inputField = document.getElementById('user-input');
+            const chatBox = document.getElementById('chat-box');
+            const sendBtn = document.getElementById('send-btn');
+            const messageText = inputField.value.trim();
+
+            if (!messageText) return;
+
+            // 1. Render User Message Bubble
+            const userHtml = `
+            <div class="message-row user">
+                <div class="msg-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="msg-content">
+                    <div class="bubble">${escapeHtml(messageText)}</div>
+                </div>
+            </div>
+        `;
+            chatBox.insertAdjacentHTML('beforeend', userHtml);
+            inputField.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Disable input while loading
+            inputField.disabled = true;
+            sendBtn.disabled = true;
+
+            // 2. Render Loading Spinner Indicator
+            const loadingId = 'loading-' + Date.now();
+            const loadingHtml = `
+            <div class="message-row bot" id="${loadingId}">
+                <div class="msg-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="msg-content">
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+            chatBox.insertAdjacentHTML('beforeend', loadingHtml);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // 3. Request POST to '/api/chat'
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: messageText,
+                        session_id: currentSessionId
+                    })
+                });
+
+                const data = await response.json();
+
+                // Update indikator status berdasarkan respons AI
+                if (!response.ok || data.source === 'error') {
+                    setAiStatus('offline');
+                } else if (data.source && (data.source.startsWith('llm') || data.source === 'scaffold')) {
+                    setAiStatus('online');
+                }
+
+                // Remove loading indicator
+                const loadingElem = document.getElementById(loadingId);
+                if (loadingElem) loadingElem.remove();
+
+                if (data.session_id) {
+                    currentSessionId = data.session_id;
+                }
+
+                const currentLevel = data.level;
+                const levelInfo = currentLevel ? scaffoldingLabels[currentLevel] : null;
+                const botReply = data.reply || "Maaf, terjadi kesalahan saat memproses jawaban.";
+
+                const badgeHtml = levelInfo ? `
+                <span class="scaffolding-badge ${levelInfo.badgeClass}">
+                    <i class="fa-solid ${levelInfo.icon}"></i> ${levelInfo.text}
+                </span>
+            ` : '';
+
+                // 4. Render Bot Reply Bubble
+                const botHtml = `
+                <div class="message-row bot">
+                    <div class="msg-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="msg-content">
+                        ${badgeHtml}
+                        <div class="bubble">${formatBotReply(botReply)}</div>
+                    </div>
+                </div>
+            `;
+                chatBox.insertAdjacentHTML('beforeend', botHtml);
+
+            } catch (error) {
+                console.error("API Request Error:", error);
+                setAiStatus('offline');
+                const loadingElem = document.getElementById(loadingId);
+                if (loadingElem) loadingElem.remove();
+
+                const errorHtml = `
+                <div class="message-row bot">
+                    <div class="msg-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="bubble" style="background: #fef2f2; color: #991b1b; border-color: #fecaca;">
+                            ⚠️ Gagal terhubung ke server EduTeach API. Pastikan server Flask (app.py) sedang berjalan di http://127.0.0.1:7000.
+                        </div>
+                    </div>
+                </div>
+            `;
+                chatBox.insertAdjacentHTML('beforeend', errorHtml);
+            } finally {
+                inputField.disabled = false;
+                sendBtn.disabled = false;
+                inputField.focus();
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
